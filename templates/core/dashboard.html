@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block title %}Dashboard · RoadSentinel{% endblock %}
+{% block content %}
+<div class="top">
+  <div><h1>Dashboard</h1><p class="mut" style="margin:4px 0 0" id="source-line">Loading sensor status…</p></div>
+  <span class="badge off" id="sys-badge">Starting…</span>
+</div>
+<div class="alert hidden" id="alert-banner" role="alert">
+  <span id="alert-text">Possible living object nearby</span><span class="sp"></span>
+  <button class="btn sec" id="sound-btn" type="button">Enable browser beep</button>
+</div>
+<div class="g">
+  <div class="card"><p class="h">Thermal camera</p><div class="big" id="cam-state">–</div><span class="badge off" id="cam-badge">–</span></div>
+  <div class="card"><p class="h">GPS</p><div class="big" id="gps-state">–</div><span class="badge off" id="gps-badge">–</span><p class="mut" id="gps-pos" style="margin:8px 0 0"></p></div>
+  <div class="card"><p class="h">Active alerts</p><div class="big" id="alert-count">0</div><span class="badge off" id="alert-badge">Clear</span></div>
+  <div class="card"><p class="h">Recorded hazards</p><div class="big" id="hazard-count">0</div><span class="badge info">All time</span></div>
+</div>
+<div class="card"><p class="h">Sensors</p><div class="wide"><table><thead><tr><th>Sensor</th><th>Status</th><th>Source</th><th>Details</th></tr></thead><tbody id="sensor-rows"></tbody></table></div></div>
+<div class="g2">
+  <div class="card"><h2>Latest detections</h2><div class="wide"><table><thead><tr><th>Time</th><th>Type</th><th>Distance</th><th>Score</th><th>Alerts</th></tr></thead><tbody id="event-rows"></tbody></table></div></div>
+  <div class="card"><h2>Latest road hazards</h2><div class="wide"><table><thead><tr><th>Time</th><th>Type</th><th>Location</th><th>Confidence</th></tr></thead><tbody id="hazard-rows"></tbody></table></div></div>
+</div>
+{% endblock %}
+{% block scripts %}{% load static %}<script src="{% static 'js/dashboard.js' %}"></script>{% endblock %}

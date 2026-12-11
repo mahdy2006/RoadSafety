@@ -1,0 +1,102 @@
+"""Django settings for RoadSentinel (experimental prototype)."""
+import os
+import sys
+from pathlib import Path
+
+BASE_DIR = Path(__file__).resolve().parent.parent
+
+SECRET_KEY = os.environ.get("DJANGO_SECRET_KEY", "dev-only-insecure-key-change-me")
+DEBUG = os.environ.get("DJANGO_DEBUG", "1") == "1"
+ALLOWED_HOSTS = os.environ.get("DJANGO_ALLOWED_HOSTS", "localhost,127.0.0.1").split(",")
+
+INSTALLED_APPS = [
+    "django.contrib.admin",
+    "django.contrib.auth",
+    "django.contrib.contenttypes",
+    "django.contrib.sessions",
+    "django.contrib.messages",
+    "django.contrib.staticfiles",
+    "core",
+    "thermal",
+    "hazards",
+]
+
+MIDDLEWARE = [
+    "django.middleware.security.SecurityMiddleware",
+    "django.contrib.sessions.middleware.SessionMiddleware",
+    "django.middleware.common.CommonMiddleware",
+    "django.middleware.csrf.CsrfViewMiddleware",
+    "django.contrib.auth.middleware.AuthenticationMiddleware",
+    "django.contrib.messages.middleware.MessageMiddleware",
+    "django.middleware.clickjacking.XFrameOptionsMiddleware",
+]
+
+ROOT_URLCONF = "config.urls"
+WSGI_APPLICATION = "config.wsgi.application"
+
+TEMPLATES = [
+    {
+        "BACKEND": "django.template.backends.django.DjangoTemplates",
+        "DIRS": [BASE_DIR / "templates"],
+        "APP_DIRS": True,
+        "OPTIONS": {
+            "context_processors": [
+                "django.template.context_processors.request",
+                "django.contrib.auth.context_processors.auth",
+                "django.contrib.messages.context_processors.messages",
+                "core.context_processors.system",
+            ],
+        },
+    },
+]
+
+# SQLite by default. To switch to PostgreSQL set DB_ENGINE=postgres and the DB_* variables
+# (and `pip install psycopg[binary]`). No code changes are needed.
+if os.environ.get("DB_ENGINE") == "postgres":
+    DATABASES = {
+        "default": {
+            "ENGINE": "django.db.backends.postgresql",
+            "NAME": os.environ.get("DB_NAME", "roadsentinel"),
+            "USER": os.environ.get("DB_USER", "postgres"),
+            "PASSWORD": os.environ.get("DB_PASSWORD", ""),
+            "HOST": os.environ.get("DB_HOST", "localhost"),
+            "PORT": os.environ.get("DB_PORT", "5432"),
+        }
+    }
+else:
+    DATABASES = {"default": {"ENGINE": "django.db.backends.sqlite3", "NAME": BASE_DIR / "db.sqlite3"}}
+
+AUTH_PASSWORD_VALIDATORS = []
+LANGUAGE_CODE = "en-us"
+TIME_ZONE = "Africa/Cairo"
+USE_I18N = True
+USE_TZ = True
+
+STATIC_URL = "static/"
+STATICFILES_DIRS = [BASE_DIR / "static"]
+DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
+
+# ---------------------------------------------------------------------------
+# RoadSentinel hardware configuration (only used when Simulation mode is OFF).
+# Leave a value empty to mark that sensor as "not installed" (it is then shown as disabled).
+# ---------------------------------------------------------------------------
+ROADSENTINEL = {
+    # Start the background sensor thread automatically on the first dashboard request.
+    "AUTO_START": "test" not in sys.argv,
+    "THERMAL_SOURCE": os.environ.get("RS_THERMAL", ""),          # "mlx90640" or ""
+    "GPS_PORT": os.environ.get("RS_GPS_PORT", ""),               # e.g. "COM3" or "/dev/ttyUSB0"
+    "GPS_BAUD": int(os.environ.get("RS_GPS_BAUD", "9600")),
+    "IMU": os.environ.get("RS_IMU", ""),                         # "mpu6050" or ""
+    "IMU_I2C_BUS": int(os.environ.get("RS_IMU_BUS", "1")),
+    "GROUND_TRIGGER_PIN": os.environ.get("RS_GROUND_TRIGGER", ""),  # BCM pin of downward HC-SR04
+    "GROUND_ECHO_PIN": os.environ.get("RS_GROUND_ECHO", ""),
+    "RANGE_TRIGGER_PIN": os.environ.get("RS_RANGE_TRIGGER", ""),    # BCM pin of forward HC-SR04
+    "RANGE_ECHO_PIN": os.environ.get("RS_RANGE_ECHO", ""),
+}
+
+LOGGING = {
+    "version": 1,
+    "disable_existing_loggers": False,
+    "handlers": {"console": {"class": "logging.StreamHandler"}},
+    "root": {"handlers": ["console"], "level": "INFO"},
+}

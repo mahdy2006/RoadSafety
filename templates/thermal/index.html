@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block title %}Thermal detection · RoadSentinel{% endblock %}
+{% block content %}
+<div class="top"><h1>Thermal detection</h1><span class="badge off" id="cam-badge">Connecting…</span></div>
+<div class="alert hidden" id="alert-banner" role="alert"><span id="alert-text"></span><span class="sp"></span><button class="btn sec" id="sound-btn" type="button">Enable browser beep</button></div>
+<div class="g2">
+  <div class="card">
+    <h2>Camera preview</h2>
+    <div class="thermal-box"><canvas id="thermal" width="320" height="240" aria-label="Thermal camera preview"></canvas>
+      <span class="badge warn thermal-tag hidden" id="sim-tag">SIMULATED FRAME</span></div>
+    <p class="hint" id="frame-info">Colours are scaled to this frame's min–max temperature. Resolution is only 32×24 pixels.</p>
+  </div>
+  <div class="card">
+    <h2>Detection status</h2>
+    <p class="mut" style="margin:0 0 4px">Estimated distance</p>
+    <div class="big" id="dist">–</div>
+    <div class="track" role="img" aria-label="Distance relative to target"><div class="fill" id="dist-bar" style="width:0"></div></div>
+    <p class="hint" id="dist-hint">Target range: – m. Distance is an estimate from object size unless a range sensor is connected.</p>
+    <p style="margin:16px 0 8px"><span class="badge off" id="det-badge">No detection</span> <span class="badge off" id="alert-badge">No alert</span></p>
+    <p class="mut" id="det-detail"></p>
+    <p class="hint">Change the target distance and alert options in <a href="{% url 'core:settings' %}">Settings</a>.</p>
+    <button class="btn sec" id="test-beep" type="button">Test browser beep</button>
+  </div>
+</div>
+<div class="card"><h2>Detection history</h2><div class="wide"><table><thead><tr><th>Started</th><th>Result</th><th>Closest</th><th>Score</th><th>In range</th><th>Beeps</th><th>Source</th></tr></thead><tbody id="history-rows"></tbody></table></div></div>
+{% endblock %}
+{% block scripts %}{% load static %}<script src="{% static 'js/thermal.js' %}"></script>{% endblock %}

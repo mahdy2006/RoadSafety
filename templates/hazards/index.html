@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block title %}Road hazards · RoadSentinel{% endblock %}
+{% block head %}
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+{% endblock %}
+{% block content %}
+<div class="top"><h1>Road hazards</h1>
+  <div><span class="badge off" id="gps-badge">GPS: –</span> <button class="btn" id="report-btn" type="button">Report hazard here</button></div></div>
+<p class="mut hidden" id="report-msg" role="status"></p>
+<div class="chips" role="group" aria-label="Filter by type" id="filters">
+  <button class="chip on" type="button" data-type="">All</button>
+  {% for value, label in types %}<button class="chip" type="button" data-type="{{ value }}">{{ label }}</button>{% endfor %}
+</div>
+<div class="g2">
+  <div class="card"><h2>Map</h2><div id="map" role="region" aria-label="Map of recorded hazards"></div>
+    <p class="hint" id="map-note">Map tiles need an internet connection. Markers: ● speed bump, ▲ pothole, ■ road edge, ◆ other.</p></div>
+  <div class="card"><h2>Recorded hazards</h2><div class="wide"><table><thead><tr><th>Type</th><th>Coordinates</th><th>Time</th><th>Confidence</th><th>Source</th></tr></thead><tbody id="hazard-rows"></tbody></table></div></div>
+</div>
+{% csrf_token %}
+{% endblock %}
+{% block scripts %}{% load static %}
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="{% static 'js/hazards.js' %}"></script>{% endblock %}

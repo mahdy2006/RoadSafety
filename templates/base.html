@@ -1,0 +1,35 @@
+{% load static %}<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% block title %}RoadSentinel{% endblock %}</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{% static 'css/app.css' %}">
+{% block head %}{% endblock %}
+</head>
+<body>
+<nav class="nav" aria-label="Main">
+  <a class="brand" href="{% url 'core:dashboard' %}">
+    <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/></svg>
+    RoadSentinel
+  </a>
+  {% with view=request.resolver_match.view_name %}
+  <a class="link {% if view == 'core:dashboard' %}on{% endif %}" href="{% url 'core:dashboard' %}">Dashboard</a>
+  <a class="link {% if view == 'thermal:index' %}on{% endif %}" href="{% url 'thermal:index' %}">Thermal detection</a>
+  <a class="link {% if view == 'hazards:index' %}on{% endif %}" href="{% url 'hazards:index' %}">Road hazards</a>
+  <a class="link {% if view == 'core:settings' %}on{% endif %}" href="{% url 'core:settings' %}">Settings</a>
+  {% endwith %}
+  <span class="sp"></span>
+  {% if sim_mode %}<span class="badge warn" id="mode-badge">SIMULATION MODE</span>{% else %}<span class="badge ok" id="mode-badge">HARDWARE MODE</span>{% endif %}
+</nav>
+<main class="wrap">
+  {% if messages %}<ul class="msgs">{% for m in messages %}<li class="msg" role="status">{{ m }}</li>{% endfor %}</ul>{% endif %}
+  {% block content %}{% endblock %}
+</main>
+<p class="foot">Experimental assistance prototype. Not a certified vehicle safety system and not a substitute for driver attention.</p>
+<script src="{% static 'js/app.js' %}"></script>
+{% block scripts %}{% endblock %}
+</body>
+</html>
