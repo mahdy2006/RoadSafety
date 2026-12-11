@@ -53,4 +53,7 @@ python manage.py test
 
 ## Demo
 
-`demo.mp4` - a 64-second screen recording of the dashboard running on simulated sensors.
+[![RoadSentinel dashboard demo](demo-thumbnail.jpg)](demo.mp4)
+
+Click the image (or [open demo.mp4](demo.mp4) directly) for the 64-second screen recording of the dashboard running on simulated sensors.
+
